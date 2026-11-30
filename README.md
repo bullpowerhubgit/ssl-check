@@ -95,8 +95,7 @@ Siehe [`.env.example`](.env.example): `SSL_CHECK_WARN_DAYS`, `SSL_CHECK_CRITICAL
 ruff check .                             # Linting
 ```
 
-Die CI-Pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) führt Lint
-(`ruff`) und Tests (`pytest`, offline) auf Python 3.11 & 3.12 bei jedem Push aus.
+Tests laufen lokal mit `pytest` (offline) und `ruff check .` (Python 3.11 & 3.12).
 
 ## Sicherheit
 
