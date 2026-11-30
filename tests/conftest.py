@@ -7,7 +7,7 @@ import socket
 import ssl
 import threading
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -36,7 +36,7 @@ class CA:
 
 def make_ca(tmp: Path, name: str = "Test Root CA") -> CA:
     key = _key()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     cert = (
         x509.CertificateBuilder()
         .subject_name(_name(name))
@@ -118,7 +118,7 @@ class TLSServer:
         while not self._stop.is_set():
             try:
                 conn, _ = self.sock.accept()
-            except (TimeoutError, socket.timeout):
+            except TimeoutError:
                 continue
             except OSError:
                 return
@@ -148,7 +148,7 @@ def tls_server(tmp_path, pki):
     servers: list[TLSServer] = []
 
     def start(days_valid: float, days_ago_issued: float = 1, ca: CA | None = None, tag: str = "x") -> TLSServer:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         cert, key = make_leaf(
             tmp_path,
             ca or pki,

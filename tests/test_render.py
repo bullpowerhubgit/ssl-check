@@ -1,10 +1,10 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from ssl_check.model import CertInfo, CheckResult, Status
 from ssl_check.render import render_jsonl, render_text
 
-NOW = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 11, 30, 12, 0, tzinfo=UTC)
 CERT = CertInfo(
     subject="CN=example.com",
     issuer="CN=R11,O=Let's Encrypt,C=US",

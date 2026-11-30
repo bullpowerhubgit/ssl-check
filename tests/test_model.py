@@ -1,10 +1,17 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from ssl_check.model import (
-    EXIT_CRITICAL, EXIT_OK, EXIT_UNKNOWN, EXIT_WARNING,
-    CertInfo, Status, Thresholds, classify, exit_code_for,
+    EXIT_CRITICAL,
+    EXIT_OK,
+    EXIT_UNKNOWN,
+    EXIT_WARNING,
+    CertInfo,
+    Status,
+    Thresholds,
+    classify,
+    exit_code_for,
 )
 
 T = Thresholds(warn_days=30, critical_days=7)
@@ -36,7 +43,7 @@ def test_thresholds_validation():
 
 
 def test_days_remaining_rounds_down_and_goes_negative():
-    now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    now = datetime(2026, 1, 1, tzinfo=UTC)
     cert = CertInfo("CN=a", "CN=b", "1", now, now + timedelta(days=10, hours=23), ())
     assert cert.days_remaining(now) == 10
     expired = CertInfo("CN=a", "CN=b", "1", now, now - timedelta(hours=1), ())
