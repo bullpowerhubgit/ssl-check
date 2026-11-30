@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.expo/
+.next/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+*.egg-info/
+.pytest_cache/
