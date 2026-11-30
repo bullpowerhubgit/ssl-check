@@ -16,3 +16,8 @@ build/
 
 # Supply-Audit-Berichte
 code-audit_*
+*.sqlite
+.env.local
+*.tsbuildinfo
+output/
+landing/
